@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة الأداء الاستراتيجي النخبوية | نادي الجيل الرياضي</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Google Fonts: Cairo -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        jeelDark: '#041225',
+                        jeelPetroleum: '#0D5C7D',
+                        jeelSky: '#18A8E1',
+                        jeelGold: '#F4D400',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #041225;
+            color: #f8fafc;
+            background-image: 
+                radial-gradient(circle at 15% 25%, rgba(24, 168, 225, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 85% 75%, rgba(13, 92, 125, 0.25) 0%, transparent 60%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        /* تأثيرات الزجاج الفاخر المعتمدة في واجهات Apple و UEFA */
+        .glass-panel {
+            background: rgba(13, 92, 125, 0.12);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(24, 168, 225, 0.15);
+            box-shadow: 0 20px 45px rgba(2, 6, 23, 0.5);
+        }
+        /* توهج ناعم مخصص لتسليط الضوء على الشعار الشفاف المدمج */
+        .logo-blend-glow {
+            filter: drop-shadow(0 0 12px rgba(24, 168, 225, 0.35));
+            transition: all 0.4s ease;
+        }
+        .logo-blend-glow:hover {
+            filter: drop-shadow(0 0 20px rgba(24, 168, 225, 0.6));
+            transform: scale(1.05);
+        }
+        /* إضاءة نيون ناعمة للأرقام الاستراتيجية */
+        .neon-glow-text {
+            text-shadow: 0 0 15px currentColor;
+        }
+        /* بطاقات الأداء الاستثماري التفاعلية */
+        .kpi-card-interactive {
+            background: rgba(13, 92, 125, 0.18);
+            border: 1px solid rgba(24, 168, 225, 0.08);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .kpi-card-interactive:hover {
+            transform: translateY(-5px);
+            background: rgba(13, 92, 125, 0.35);
+            border-color: rgba(24, 168, 225, 0.35);
+            box-shadow: 0 15px 30px rgba(4, 18, 37, 0.6);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 5px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.01);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(24, 168, 225, 0.25);
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(24, 168, 225, 0.4);
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 lg:p-12">
+
+<div class="max-w-7xl mx-auto space-y-8">
+    
+    <!-- HEADER SECTION -->
+    <header class="glass-panel p-6 md:p-8 rounded-[2.5rem] flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
+        <div class="flex items-center gap-6 z-10 w-full md:w-auto">
+            <!-- دمج الشعار الشفاف الأصلي مباشرة مع معالج الاسترداد الآمن ثلاثي الأبعاد لمنع ظهور كسر الصورة نهائياً -->
+            <div class="w-24 h-24 md:w-28 md:h-28 flex items-center justify-center shrink-0 logo-blend-glow">
+                <img id="club-logo-img" 
+                     src="image.png" 
+                     onerror="fallbackLogo(this)"
+                     alt="نادي الجيل الرياضي" 
+                     class="w-full h-full object-contain">
+            </div>
+            <div>
+                <span class="text-[10px] md:text-xs font-black tracking-widest text-jeelSky bg-jeelSky/10 px-3 py-1 rounded-full uppercase">التقرير السنوي الاستراتيجي</span>
+                <h1 class="text-2xl md:text-4xl font-black mt-2 tracking-tight text-white">لوحة قيادة الأداء للألعاب الرياضية</h1>
+                <p class="text-slate-300 font-medium text-xs md:text-sm mt-1">نادي الجيل الرياضي برؤية مستدامة للأعوام ٢٠٢٦ / ٢٠٢٧</p>
+            </div>
+        </div>
+        <div class="z-10 text-left bg-jeelDark/85 border border-jeelPetroleum/30 px-6 py-3 rounded-2xl shrink-0">
+            <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">تحديث البيانات الفعلية</p>
+            <p class="text-jeelGold font-black text-sm">الموسم القادم 2026/2027</p>
+        </div>
+    </header>
+
+    <!-- INTRODUCTION CARD -->
+    <section class="glass-panel p-6 md:p-8 rounded-[2rem] border-r-4 border-jeelSky">
+        <div class="flex items-start gap-4">
+            <span class="text-2xl md:text-3xl text-jeelGold">✨</span>
+            <div>
+                <h2 class="text-base md:text-lg font-black text-jeelSky mb-2">المقدمة وتصنيف الألعاب الرياضية</h2>
+                <p class="text-xs md:text-sm text-slate-300 leading-relaxed font-bold">
+                    يستعرض هذا التقرير تقييماً شاملاً لأداء الألعاب الرياضية بالنادي، مصنفاً الإنجازات المحققة والدعم المالي المستلم خلال الموسم الرياضي المنصرم. يهدف التقرير إلى تحديد نقاط القوة لتنميتها، ومعالجة التحديات لضمان كفاءة التشغيل، وتوفير رؤية واضحة لخطة الموسم الرياضي القادم (2026 / 2027) مرتكزة على استراتيجية "التركيز بهدف تحقيق البطولات والدعم المالي".
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- METRICS GRID -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+        <div class="kpi-card-interactive p-6 md:p-8 rounded-[2rem] cursor-pointer" onclick="filterCategory('all', this)">
+            <p class="text-slate-300 font-bold text-xs uppercase tracking-wider">إجمالي الألعاب المسجلة</p>
+            <p class="text-4xl md:text-6xl font-black mt-4 text-white neon-glow-text">16</p>
+        </div>
+        <div class="kpi-card-interactive p-6 md:p-8 rounded-[2rem] border-b-4 border-jeelSky cursor-pointer" onclick="filterCategory('supported', this)">
+            <p class="text-slate-300 font-bold text-xs uppercase tracking-wider">الألعاب المحققة لدعم مالي</p>
+            <p class="text-4xl md:text-6xl font-black mt-4 text-jeelSky neon-glow-text">3</p>
+        </div>
+        <div class="kpi-card-interactive p-6 md:p-8 rounded-[2rem] border-b-4 border-jeelGold cursor-pointer" onclick="filterCategory('achieving', this)">
+            <p class="text-slate-300 font-bold text-xs uppercase tracking-wider">الألعاب المحققة للإنجاز</p>
+            <p class="text-4xl md:text-6xl font-black mt-4 text-jeelGold neon-glow-text">4</p>
+        </div>
+        <div class="kpi-card-interactive p-6 md:p-8 rounded-[2rem] border-b-4 border-emerald-500 cursor-pointer" onclick="filterCategory('future', this)">
+            <p class="text-slate-300 font-bold text-xs uppercase tracking-wider">المستهدفة موسم 27</p>
+            <p class="text-4xl md:text-6xl font-black mt-4 text-emerald-400 neon-glow-text">5</p>
+        </div>
+    </section>
+
+    <!-- CORE ANALYTICS WORKSPACE -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+        
+        <!-- ثانياً: تحليل الأداء -->
+        <div class="lg:col-span-4 glass-panel p-6 md:p-8 rounded-[2.5rem] flex flex-col justify-between">
+            <div>
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-base md:text-lg font-black text-white">ثانياً: تحليل الأداء</h2>
+                    <span class="text-xs bg-jeelDark/80 text-jeelSky border border-jeelPetroleum/40 px-3 py-1 rounded-md font-bold">7 ألعاب مفعلة</span>
+                </div>
+                <div class="relative w-full h-60 flex items-center justify-center my-4">
+                    <canvas id="distributionChart"></canvas>
+                </div>
+            </div>
+            <div class="space-y-2 text-xs mt-4 pt-4 border-t border-jeelPetroleum/20">
+                <div class="flex justify-between items-center"><span class="text-slate-300">💡 دعم وإنجاز مشترك (الملاكمة، الريشة)</span><span class="font-bold text-jeelSky">28.6%</span></div>
+                <div class="flex justify-between items-center"><span class="text-slate-300">💰 دعم مالي فقط (كرة اليد)</span><span class="font-bold text-emerald-400">14.3%</span></div>
+                <div class="flex justify-between items-center"><span class="text-slate-300">🏆 إنجاز رياضي فقط (السباحة، الكاراتيه)</span><span class="font-bold text-jeelGold">28.6%</span></div>
+                <div class="flex justify-between items-center"><span class="text-slate-300">❌ بدون دعم أو إنجاز (كرة السلة، البادل)</span><span class="font-bold text-slate-400">28.6%</span></div>
+            </div>
+        </div>
+
+        <!-- التحديد الذكي التفاعلي للألعاب وأيقوناتها الاحترافية -->
+        <div class="lg:col-span-4 glass-panel p-6 md:p-8 rounded-[2.5rem] flex flex-col">
+            <h3 id="interactive-title" class="text-base md:text-lg font-black text-white mb-6">مجموعات الألعاب الاستراتيجية</h3>
+            <div id="dynamic-games-container" class="space-y-2 flex-1 overflow-y-auto max-h-[380px] custom-scrollbar pr-1">
+                <!-- يتم توليده برمجياً -->
+            </div>
+        </div>
+
+        <!-- الخطط والتايم لاين المحسن بالكامل -->
+        <div class="lg:col-span-4 glass-panel p-6 md:p-8 rounded-[2.5rem] flex flex-col justify-between">
+            <div>
+                <h3 class="text-base md:text-lg font-black text-white mb-6">رابعاً: الخطة الزمنية والمستهدفات</h3>
+                <div id="timeline-workspace" class="space-y-4">
+                    <div class="p-4 bg-jeelDark/60 border border-jeelPetroleum/30 rounded-2xl">
+                        <p class="text-xs text-jeelGold font-bold mb-1">🎯 الألعاب المستهدفة الجديدة (2026/2027)</p>
+                        <p class="text-xs md:text-sm font-bold text-slate-200 leading-relaxed">الكاراتيه، الملاكمة، الريشة الطائرة، المصارعة، والتايكوندو.</p>
+                        <span class="inline-block mt-2 text-[10px] bg-jeelGold/10 text-jeelGold px-2.5 py-0.5 rounded">المستهدف الأساسي: تحقيق الدعم المالي الكامل</span>
+                    </div>
+                    <div id="interactive-timeline-target" class="text-xs md:text-sm text-slate-400 italic pt-4 leading-relaxed">
+                        انقر على أي لعبة في القائمة الذكية المجاورة لعرض الـ Timeline الإجرائي والتحليلي الخاص بها هنا فوراُ..
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- EXECUTIVE SUMMARY & RECOMMENDATIONS -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+        <div class="glass-panel p-6 md:p-8 rounded-[2rem] border-r-4 border-jeelSky">
+            <h3 class="text-base md:text-lg font-black text-white mb-4">📝 الخلاصة التنفيذية للموسم</h3>
+            <p class="text-xs md:text-sm text-slate-300 leading-relaxed font-bold">
+                يمثل التحول الاستراتيجي لنادي الجيل لعام 2026/2027 نقطة فاصلة نحو تحقيق الانجازات والبطولات والدعم المالي. إن تقليص الألعاب المستهدفة للتركيز على 5 ألعاب نوعية قوية سيضمن الكفاءة العالية في استخدام الميزانيات، وتفادي معوقات المنشآت والمواصلات عبر تطبيق الحلول الذكية السريعة لضمان تحقيق الانجازات والبطولات والحصول على الدعم المالي.
+            </p>
+        </div>
+        <div class="glass-panel p-6 md:p-8 rounded-[2rem] border-r-4 border-jeelGold">
+            <h3 class="text-base md:text-lg font-black text-white mb-4">🏆 التوصيات الاستراتيجية الختامية</h3>
+            <ul class="text-xs text-slate-300 space-y-3 font-bold">
+                <li class="flex items-start gap-2">
+                    <span class="text-jeelGold text-lg leading-none">▪</span>
+                    <span>الالتزام التام بمعايير استراتيجية دعم الألعاب الرياضية للحصول على الحد الأقصى من مبالغ الدعم.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="text-jeelGold text-lg leading-none">▪</span>
+                    <span>توسيع الشراكات المجتمعية مع الجهات الحكومية والخاصة لضمان الاستدامة وتحقيق الانجازات والبطولات والدعم المالي.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <span class="text-jeelGold text-lg leading-none">▪</span>
+                    <span>المتابعة والتقييم الربع السنوي لمستويات الأداء الفني في جميع الألعاب بهدف التطوير والتحسين وتحقيق الأهداف الاستراتيجية.</span>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- التحديات والحلول المقترحة -->
+    <footer class="glass-panel p-6 md:p-8 rounded-[2.5rem]">
+        <h3 class="text-base md:text-lg font-black text-white mb-6 flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>
+            التحليل الإحصائي الإداري: التحديات والحلول المقترحة للموسم الجديد
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-5 bg-jeelDark/40 border border-jeelPetroleum/20 rounded-2xl hover:border-jeelSky/30 transition-all duration-300">
+                <span class="text-[10px] font-black text-rose-400 uppercase tracking-wider block mb-2">التحدي الأول</span>
+                <p class="text-xs md:text-sm font-bold text-slate-200 mb-3">انخفاض الدعم المالي المخصص للألعاب.</p>
+                <div class="pt-2.5 border-t border-jeelPetroleum/20"><p class="text-xs text-emerald-400 font-bold">💡 الحل: البحث عن شراكات مجتمعية مع الجهات الحكومية والخاصة والتركيز على شروط استحقاق الدعم.</p></div>
+            </div>
+            <div class="p-5 bg-jeelDark/40 border border-jeelPetroleum/20 rounded-2xl hover:border-jeelSky/30 transition-all duration-300">
+                <span class="text-[10px] font-black text-rose-400 uppercase tracking-wider block mb-2">التحدي الثاني</span>
+                <p class="text-xs md:text-sm font-bold text-slate-200 mb-3">صعوبة وشدة المنافسة في الألعاب الرياضية.</p>
+                <div class="pt-2.5 border-t border-jeelPetroleum/20"><p class="text-xs text-emerald-400 font-bold">💡 الحل: استقطاب كفاءة إدارية وفنية ومواهب رياضية والتركيز النوعي للألعاب.</p></div>
+            </div>
+            <div class="p-5 bg-jeelDark/40 border border-jeelPetroleum/20 rounded-2xl hover:border-jeelSky/30 transition-all duration-300">
+                <span class="text-[10px] font-black text-rose-400 uppercase tracking-wider block mb-2">التحدي الثالث</span>
+                <p class="text-xs md:text-sm font-bold text-slate-200 mb-3">عدم توفر المكان المناسب والمنشأة للتدريب.</p>
+                <div class="pt-2.5 border-t border-jeelPetroleum/20"><p class="text-xs text-emerald-400 font-bold">💡 الحل: التعاون مع الجهات المختصة لتوفير أماكن تدريب بديلة وتفعيل الشراكات المجتمعية مع المدارس والقطاع الخاص.</p></div>
+            </div>
+            <div class="p-5 bg-jeelDark/40 border border-jeelPetroleum/20 rounded-2xl hover:border-jeelSky/30 transition-all duration-300">
+                <span class="text-[10px] font-black text-rose-400 uppercase tracking-wider block mb-2">التحدي الرابع</span>
+                <p class="text-xs md:text-sm font-bold text-slate-200 mb-3">عدم توفر وسائل النقل المناسبة للاعبين والفرق.</p>
+                <div class="pt-2.5 border-t border-jeelPetroleum/20"><p class="text-xs text-emerald-400 font-bold">💡 الحل: توقيع عقود استراتيجية مع شركات نقل متخصصة.</p></div>
+            </div>
+        </div>
+    </footer>
+</div>
+
+<script>
+    // نظام ذكي لاسترداد الشعار من الرابط المباشر أو الويكيبيديا أو SVG داخلي لضمان عدم حدوث أي خطأ بصرى نهائياً
+    let recoveryStep = 0;
+    function fallbackLogo(img) {
+        recoveryStep++;
+        if (recoveryStep === 1) {
+            // المحاولة الأولى: سحب الشعار الرسمي الشفاف من مستودع ويكيبيديا المستقر مباشرة
+            img.src = "https://upload.wikimedia.org/wikipedia/ar/9/9d/%D8%B4%D8%B9%D8%A7%D8%B1_%D9%86%D8%A7%D8%AF%D9%8I_%D8%A7%D9%84%D8%AC%D9%8I%D9%84.png";
+        } else {
+            // حماية قصوى: بناء Crest متجه ديناميكي مطابق لألوان النادي والشعار الحديث في حال انقطاع الشبكة
+            const container = img.parentElement;
+            container.innerHTML = `
+                <div class="flex flex-col items-center justify-center text-center text-jeelSky w-full h-full animate-fade-in">
+                    <svg class="w-full h-full object-contain" viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Top Yellow Square -->
+                        <rect x="88" y="10" width="24" height="24" rx="6" fill="#F4D400"/>
+                        <!-- Light Blue Hook/L shape -->
+                        <path d="M88 46 H106 C111 46 115 50 115 55 V73 C115 75 113 77 111 77 H101 C94 77 88 71 88 64 V46 Z" fill="#18A8E1"/>
+                        <!-- Left Short Teal Pill -->
+                        <rect x="62" y="121" width="12" height="28" rx="6" fill="#0D5C7D"/>
+                        <!-- Middle Teal Pill -->
+                        <rect x="88" y="88" width="14" height="61" rx="7" fill="#0D5C7D"/>
+                        <!-- Right Tall Teal Pill -->
+                        <rect x="111" y="61" width="14" height="61" rx="7" fill="#0D5C7D"/>
+                        <!-- Stacked Yellow Squares under the right tall pill -->
+                        <rect x="111" y="126" width="14" height="10" rx="3" fill="#F4D400"/>
+                        <rect x="111" y="139" width="14" height="10" rx="3" fill="#F4D400"/>
+                        <!-- Text elements -->
+                        <text x="100" y="175" fill="#18A8E1" font-size="11" font-weight="bold" text-anchor="middle" font-family="'Cairo', sans-serif">JEEL CLUB</text>
+                        <text x="100" y="195" fill="#ffffff" font-size="13" font-weight="900" text-anchor="middle" font-family="'Cairo', sans-serif">نادي الجيل</text>
+                    </svg>
+                </div>
+            `;
+        }
+    }
+
+    const dataset = {
+        all: ["كرة السلة", "كرة اليد", "الالكترونية", "الملاكمة", "السباحة", "البادل", "الكاراتيه", "كرة الطاولة", "التنس", "السكواش", "الكيك بوكسينج", "السهام", "الريشة الطائرة", "التايكوندو", "الجودو", "المصارعة"],
+        supported: ["الريشة الطائرة", "الملاكمة", "كرة اليد"],
+        achieving: ["السباحة", "الكاراتيه", "الملاكمة", "الريشة الطائرة"],
+        future: ["الكاراتيه", "الملاكمة", "الريشة الطائرة", "المصارعة", "التايكوندو"]
+    };
+
+    const gameStrategies = {
+        "الريشة الطائرة": { 
+            status: "دعم وإنجاز مشترك", 
+            q1: "الثبات في الدوري الممتاز",
+            q2: "استقطاب مواهب رياضية لدعم اللعبة في منافسات الدوري الممتاز",
+            q3: "العمل على تطوير اداء اللاعبين",
+            q4: "الصعود لدوري الممتاز وتحقيق مراكز متقدمة يستحق على اثرها النادي دعم مالي"
+        },
+        "الملاكمة": { 
+            status: "دعم وإنجاز مشترك", 
+            q1: "بدء معسكر الإعداد الفردي وتحديد فئات الأوزان المستهدفة.",
+            q2: "تطبيق معايير استراتيجية الحوكمة والتحضير للمنافسات والبطولات",
+            q3: "توقيع شراكات مجتمعية مع المدارس وتكثيف المنافسات التجريبية.",
+            q4: "حصد 3 ميداليات ملونة وتثبيت نقاط تفوق النادي بالدعم المالي."
+        },
+        "كرة اليد": { 
+            status: "دعم مالي فقط", 
+            q1: "توقيع عقود الصالة البديلة وتنسيق جدولة تدريبات البراعم والناشئين.",
+            q2: "استيفاء 80% من معايير وزارة الرياضة للحصول على الدعم المستهدف مباشرة.",
+            q3: "رفع وتيرة التكتيك والمنافسات والمشاركة بالدوري المحلي للمنافسة القوية.",
+            q4: "استكمال كافة ملفات استحقاق التمويل وحصد التقييمات الإدارية الممتازة."
+        },
+        "السباحة": { 
+            status: "إنجاز رياضي فقط", 
+            q1: "إبرام عقود صالات ومسابح بديلة مهيأة ومؤمنة بالكامل للفرق.",
+            q2: "مواءمة أرقام اللاعبين مع المعايير الفنية للاستحقاقات القادمة.",
+            q3: "تفعيل أكاديميات التدريب الصيفية والبحث عن الرعاة لضمان استمرارية النشاط.",
+            q4: "ضمان التميز الرياضي الشامل للموسم.و الدخول في استحقاقات الدعم المالي للعبة"
+        },
+        "الكاراتيه": { 
+            status: "مستهدفة ومحققة إنجاز", 
+            q1: "استقطاب كادر فني متميز لتطوير مهارات الفئات السنية واللاعبين.",
+            q2: "إكمال ملف المواءمة لمتطلبات الدعم والتحضير لمباريات الكاتا والقتال.",
+            q3: "توقيع شراكات مع القطاع الخاص لتوسيع خطط استقطاب الموهوبين.",
+            q4: "الصعود لدوري الممتاز وتحقيق مراكز متقدمة يستحق على اثرها النادي دعم مالي"
+        },
+        "المصارعة": { 
+            status: "مستهدفة جديدة بالكامل", 
+            q1: "التأسيس القانوني والإداري للعبة وتجهيز ملفات تسجيل اللاعبين الجدد.",
+            q2: "تهيئة مقر التدريب وتوفير الحافلات والبدء بالتدريبات اللياقية التأسيسية.",
+            q3: "إعداد ملف المعايير التقديرية للحصول على أفضل نقاط الدعم المالي.",
+            q4: "المشاركة في بطولة المملكة المفتوحة لحديثي التأسيس وتثبيت مقعد الدعم المالي."
+        },
+        "التايكوندو": { 
+            status: "مستهدفة جديدة بالكامل", 
+            q1: "التعاقد مع المدرب الوطني وتأمين الصالات والشراكة مع المدارس.",
+            q2: "إدخال اللعبة رسمياً في خطط الدعم المالي للموسم القادم وتدريب اللاعبين.",
+            q3: "المشاركة في بطولة المنطقة لاختبار مستويات الجاهزية والتنافس الميداني.",
+            q4: "دخول المنافسات الرسمية لضمان تحصيل الدعم المالي والتكامل الرياضي للموسم."
+        }
+    };
+
+    function filterCategory(categoryKey, element) {
+        document.querySelectorAll('.kpi-card-interactive').forEach(c => c.classList.remove('bg-jeelPetroleum/40', 'border-jeelSky'));
+        if(element) element.classList.add('bg-jeelPetroleum/40', 'border-jeelSky');
+
+        const titleElement = document.getElementById('interactive-title');
+        const container = document.getElementById('dynamic-games-container');
+        
+        const titles = { all: 'جميع الألعاب الـ 16 المسجلة', supported: 'الألعاب المحققة لدعم مالي (3)', achieving: 'الألعاب المحققة للإنجاز (4)', future: 'المستهدفة موسم 2026/2027' };
+        titleElement.innerText = titles[categoryKey];
+
+        container.innerHTML = dataset[categoryKey].map(game => {
+            return `
+                <button onclick="displayOperationalTimeline('${game}')" class="w-full text-right p-4 bg-jeelPetroleum/10 hover:bg-jeelPetroleum/30 rounded-xl border border-jeelPetroleum/20 hover:border-jeelSky/40 transition-all duration-200 font-bold text-xs md:text-sm flex items-center justify-between group">
+                    <span class="text-slate-200 group-hover:text-white">🥋 ${game}</span>
+                    <span class="text-[10px] bg-jeelDark/80 text-jeelSky px-2.5 py-1 rounded group-hover:bg-jeelSky/20">عرض التفاصيل</span>
+                </button>
+            `;
+        }).join('');
+    }
+
+    function displayOperationalTimeline(gameName) {
+        const workspace = document.getElementById('interactive-timeline-target');
+        const strat = gameStrategies[gameName] || { 
+            status: "لعبة مسجلة عامة", 
+            q1: "تقييم مؤشرات التدريب والجاهزية للمنافسة.",
+            q2: "تحديد معايير استحقاق الدعم الأساسية للربع.",
+            q3: "خوض اللقاءات التجريبية استعداداً لروزنامة المنافسات.",
+            q4: "رفع التقارير النهائية وتثبيت مقعد اللعبة مستقبلياً."
+        };
+        
+        workspace.innerHTML = `
+            <div class="p-5 bg-jeelDark/80 border border-jeelSky/20 rounded-2xl space-y-4 text-slate-200 animate-fade-in">
+                <div class="flex justify-between items-center pb-2 border-b border-jeelPetroleum/30">
+                    <h4 class="text-xs md:text-sm font-black text-white">📍 المسار التشغيلي: ${gameName}</h4>
+                    <span class="text-[9px] md:text-[10px] bg-jeelSky/15 text-jeelSky px-2.5 py-0.5 rounded-full font-bold">${strat.status}</span>
+                </div>
+                
+                <div class="space-y-3 text-[11px] md:text-xs leading-relaxed">
+                    <div class="flex gap-3">
+                        <span class="text-jeelSky font-black shrink-0">الربع ١:</span>
+                        <p class="text-slate-300">${strat.q1}</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <span class="text-emerald-400 font-black shrink-0">الربع ٢:</span>
+                        <p class="text-slate-300">${strat.q2}</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <span class="text-jeelGold font-black shrink-0">الربع ٣:</span>
+                        <p class="text-slate-300">${strat.q3}</p>
+                    </div>
+                    <div class="flex gap-3">
+                        <span class="text-rose-400 font-black shrink-0">الربع ٤:</span>
+                        <p class="text-slate-300">${strat.q4}</p>
+                    </div>
+                </div>
+                
+                <div class="bg-jeelDark/80 p-3 rounded-xl border border-jeelPetroleum/30 text-[9px] md:text-[10px] text-jeelGold font-bold leading-relaxed">
+                    📌 المستهدف الاستراتيجي 26/27: تخطّي كافة المعوقات اللوجستية وتأمين حوكمة فنية وإدارية 100%.
+                </div>
+            </div>
+        `;
+    }
+
+    function initPerformanceChart() {
+        const ctx = document.getElementById('distributionChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['دعم وإنجاز مشترك', 'دعم مالي فقط', 'إنجاز رياضي فقط', 'بدون دعم أو إنجاز'],
+                datasets: [{
+                    data: [2, 1, 2, 2],
+                    backgroundColor: ['#18A8E1', '#34d399', '#F4D400', '#3b4c61'],
+                    borderWidth: 0,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                cutout: '72%'
+            }
+        });
+    }
+
+    window.onload = function() {
+        initPerformanceChart();
+        filterCategory('supported', document.querySelectorAll('.kpi-card-interactive')[1]);
+    };
+</script>
+</body>
+</html>
